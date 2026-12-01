@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gene-partners"
+version = "0.3.0"
+description = "Seed-gene coexpression and candidate regulator search for AnnData"
+requires-python = ">=3.11"
+dependencies = ["anndata>=0.10", "numpy>=1.26", "scipy>=1.11", "pandas>=2", "scikit-learn>=1.3"]
+
+[project.optional-dependencies]
+boost = ["xgboost>=2", "arboreto==0.1.6"]
+plot = ["matplotlib>=3.7", "plotly>=5"]
+grn = ["arboreto==0.1.6"]
+test = ["matplotlib>=3.7", "plotly>=5", "pytest", "bigsur==0.0.8", "arboreto==0.1.6"]
