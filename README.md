@@ -74,3 +74,31 @@ preprocessing learned features across donors, the scores can be optimistic.
 Install the `boost` extra for XGBoost and GRNBoost2. See
 [the Kang example](examples/predict_kang.py) and its
 [donor-level scores](examples/non-tf-results/prediction-scores.csv).
+
+## Does the correlation hold within a cell type or donor?
+
+![Pearson correlations by cell type in PBMC3k and by donor in Hao](docs/figures/other-datasets.png)
+
+In Scanpy's PBMC3k example, CD3D and CD3E correlate at 0.515 across all 2,638
+cells. Within the annotated CD4 and CD8 T cells, the correlations are 0.139
+and 0.119. Pooling cell types answers a different question from asking how
+two genes vary among cells of the same type. Some groups here are small,
+including just 15 megakaryocytes.
+
+In Hao's day-zero CD14 monocytes, SLC11A1 and VIM have a positive correlation
+in each of eight donors. The correlations are modest (0.016 to 0.131).
+This pair was chosen after exploring the cohorts.
+
+To reproduce, install the plot extra and download the
+[processed PBMC3k file](https://exampledata.scverse.org/scanpy/pbmc3k.h5ad).
+Place the [Hao 5′ metadata](https://ftp.ncbi.nlm.nih.gov/geo/series/GSE164nnn/GSE164378/suppl/)
+and the [GSM5008740 RNA matrix, features and barcodes](https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM5008nnn/GSM5008740/suppl/)
+in one directory. Run the example from the repository root:
+
+```sh
+python examples/other_datasets.py pbmc3k.h5ad path/to/hao
+```
+
+The script uses the expression stored in PBMC3k's `.raw.X`. For Hao it scales
+each cell to 10,000 total RNA counts and applies log1p before calculating
+correlations. It prints the number of cells behind each point.
