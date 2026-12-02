@@ -51,6 +51,14 @@ print(result.summary)
 print(result.ablations)
 ```
 
+![Eight held-out donor scores for SLC11A1 and ISG15](docs/figures/donor-prediction.png)
+
+Each dot represents one held-out donor in the Kang control CD14 monocytes. Diamonds
+show the median across eight donors. The 12-gene linear model gained 0.029 R² over
+the best single gene for ISG15 and 0.0005 for SLC11A1. For both targets, some
+donors did better with one gene. The smaller panel above illustrates the API.
+[Run the 12-gene example](examples/predict_kang.py).
+
 Each fold holds out one donor. The best single gene is chosen by absolute Pearson
 correlation on the training donors, then fit by linear regression. Both the panel
 and the single gene predict the same held-out cells. Predictive R² compares their
