@@ -1,10 +1,12 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "gene-partners"
 version = "0.3.0"
+license = "MIT"
+license-files = ["LICENSE"]
 description = "Seed-gene coexpression and candidate regulator search for AnnData"
 requires-python = ">=3.11"
 dependencies = ["anndata>=0.10", "numpy>=1.26", "scipy>=1.11", "pandas>=2", "scikit-learn>=1.3"]
